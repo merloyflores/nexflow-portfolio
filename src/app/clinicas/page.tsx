@@ -6,6 +6,7 @@ import { BookingToast, BrowserShot, ClinicPanelMock, IPhone } from '../../../com
 import { DIAGNOSTIC } from '@/lib/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/clinicas' },
   title: 'Sistemas para clínicas y consultorios',
   description:
     'Sitio web con reservas en línea y un panel para tu clínica: agenda, expediente de pacientes, seguimiento e ingresos. Hecho en Costa Rica, en uso hoy en el Centro Podológico Ximena Alvarado.',
@@ -43,8 +44,7 @@ export default function Clinicas() {
         <Container className="pt-14 sm:pt-20 pb-16 sm:pb-24">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6 rise">
-              <span className="tone-tag"><span className="tone-dot" />Clínicas y consultorios</span>
-              <h1 className="t-display mt-6">Tu clínica, con reservas en línea y todo en un solo panel.</h1>
+              <h1 className="t-display">Tu clínica, con reservas en línea y todo en un solo panel.</h1>
               <p className="t-lead mt-7 max-w-xl">Un sitio donde tus pacientes agendan solos y un panel donde ves la agenda, el expediente de cada paciente, a quién llamar y cuánto entró en el mes. Sin papelitos ni chats perdidos.</p>
               <div className="mt-9 flex flex-col sm:flex-row gap-3">
                 <WaButton text={WA} label="Quiero verlo funcionando" />

@@ -4,6 +4,7 @@ import ServicePage from '../../../components/site/ServicePage';
 import { Container, Head } from '../../../components/site/ui';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/apps' },
   title: 'Apps y sistemas a la medida',
   description: 'Aplicaciones web, apps para Android e iOS, portales de clientes y paneles internos hechos para la operación de tu empresa en Costa Rica.',
 };

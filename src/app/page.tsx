@@ -1,10 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { Checks, Container, CtaBand, LogoRow, ProjectCard } from '../../components/site/ui';
+import { Checks, Container, CtaBand, ProjectCard } from '../../components/site/ui';
 import { BookingToast, BrowserShot, ClinicPanelMock, DashMock, FlowMock, FlowToast, IPhone, SaleCard } from '../../components/site/mocks';
 import { CireliaMark } from '../../components/cirelia/Logo';
 import { DIAGNOSTIC, PROJECTS, SERVICES, type ServiceId } from '@/lib/site';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 import { CIRELIA_DEMO } from '@/lib/cirelia/plans';
 
 /*
@@ -42,8 +45,7 @@ function ServiceRow({ id, flip, visual, extra }: { id: ServiceId; flip?: boolean
   return (
     <article id={id} className={`svc-row scroll-mt-24 ${flip ? 'flip' : ''}`} data-tone={id}>
       <div data-rv data-rv-from={flip ? 'right' : 'left'}>
-        <span className="tone-tag"><span className="tone-dot" />{s.name}</span>
-        <h3 className="t-h2 mt-6">{s.promise}</h3>
+        <h3 className="t-h2">{s.promise}</h3>
         <p className="t-body mt-4">{s.forWho}</p>
         <Checks className="mt-6" items={s.bullets.slice(0, 3)} />
         {extra}
@@ -57,7 +59,6 @@ function ServiceRow({ id, flip, visual, extra }: { id: ServiceId; flip?: boolean
 export default function Home() {
   const featured = PROJECTS.slice(0, 4);
   // Nombres cortos para que las cinco etiquetas de la portada entren en una sola fila.
-  const HERO_CHIP: Record<ServiceId, string> = { web: 'Sitios web', cirelia: 'Tiendas', automatizacion: 'Automatización', apps: 'Apps' };
   const cirelia = svc('cirelia');
   return (
     <>
@@ -73,12 +74,6 @@ export default function Home() {
                 <Link href={DIAGNOSTIC.href} className="btn btn-ink">Agendar diagnóstico gratis <ArrowRight size={16} className="arrow" /></Link>
                 <Link href="/proyectos" className="btn btn-line">Ver proyectos</Link>
               </div>
-              <ul className="hero-chips mt-10 flex flex-wrap gap-1.5" aria-label="Servicios">
-                {SERVICES.map((s) => (
-                  <li key={s.id} data-tone={s.id}><a href={`#${s.id}`} className="tone-tag hover:border-[var(--tone)] transition-colors"><span className="tone-dot" />{HERO_CHIP[s.id]}</a></li>
-                ))}
-                <li data-tone="clinicas"><Link href="/clinicas" className="tone-tag hover:border-[var(--tone)] transition-colors"><span className="tone-dot" />Clínicas</Link></li>
-              </ul>
             </div>
             <div className="lg:col-span-6"><HeroCollage /></div>
           </div>
@@ -86,12 +81,6 @@ export default function Home() {
       </section>
 
       {/* 2 · Clientes */}
-      <section aria-label="Clientes" className="border-y b" style={{ background: 'var(--card)' }}>
-        <Container className="py-12 sm:py-14">
-          <p className="text-center t-small" data-rv>Negocios de Costa Rica que ya trabajan con nosotros</p>
-          <LogoRow className="mt-9" />
-        </Container>
-      </section>
 
       {/* 3 · Qué hacemos: un servicio por fila, cada uno con su ejemplo */}
       <section className="pt-20 sm:pt-28">
@@ -155,8 +144,7 @@ export default function Home() {
         <div className="clinic-band gridbg relative mx-auto max-w-6xl overflow-hidden rounded-[1.75rem]">
           <div className="grid lg:grid-cols-12 lg:items-center">
             <div className="p-8 sm:p-14 lg:col-span-5" data-rv data-rv-from="left">
-              <span className="tone-tag"><span className="tone-dot" />Clínicas y consultorios</span>
-              <h2 className="t-h2 mt-6">Reservas en línea y un panel para toda la clínica.</h2>
+              <h2 className="t-h2">Reservas en línea y un panel para toda la clínica.</h2>
               <p className="t-lead mt-5">Tus pacientes agendan solos en tu sitio. Vos ves la agenda, el expediente de cada paciente, a quién llamar y los ingresos del mes, en un solo lugar.</p>
               <Checks className="mt-7" items={['El paciente ve solo las horas libres', 'Aviso al instante cuando entra una cita', 'Confirmación por WhatsApp en un toque']} />
               <div className="mt-9 flex flex-wrap gap-3">

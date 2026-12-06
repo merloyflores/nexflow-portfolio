@@ -83,8 +83,7 @@ export function ServiceGrid({ exclude }: { exclude?: string }) {
       {list.map((s, i) => (
         <Link key={s.id} href={s.href} className="group surface lift relative flex flex-col overflow-hidden p-6 sm:p-8" data-rv={i} data-tone={s.id}>
           <span className="absolute inset-x-0 top-0 h-[3px]" style={{ background: 'var(--tone)' }} aria-hidden />
-          <span className="tone-tag self-start"><span className="tone-dot" />{s.short}</span>
-          <h3 className="t-h3 mt-5">{s.name}</h3>
+          <h3 className="t-h3">{s.name}</h3>
           <p className="mt-3 t-body">{s.promise}</p>
           {list.length === 4 && <Checks items={s.bullets.slice(0, 3)} className="mt-5 text-[.94rem]" />}
           <span className="mt-auto pt-7 inline-flex items-center gap-1.5 font-semibold">Ver {s.short.toLowerCase()} <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" /></span>

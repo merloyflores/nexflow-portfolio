@@ -5,6 +5,7 @@ import { Container, CtaBand, Faq, Head, PageHero, Steps } from '../../../compone
 import { DIAGNOSTIC, TOOLS } from '@/lib/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/como-trabajamos' },
   title: 'Cómo trabajamos',
   description:
     'El proceso, las herramientas y lo que queda a tu nombre: cómo construimos sitios, tiendas, automatizaciones y sistemas en Nexflow Digital, explicado sin tecnicismos.',
@@ -52,7 +53,7 @@ export default function ComoTrabajamos() {
         <div className="mt-14 grid gap-10 lg:grid-cols-3">
           {TOOLS.map((g, i) => (
             <div key={g.group} data-tone={g.tone} data-rv={i}>
-              <span className="tone-tag"><span className="tone-dot" />{g.group}</span>
+              <h3 className="t-h3">{g.group}</h3>
               <p className="t-body mt-4">{g.sub}</p>
               <ul className="mt-6 border-t b">
                 {g.items.map((t) => (

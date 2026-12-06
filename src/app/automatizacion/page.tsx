@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import ServicePage from '../../../components/site/ServicePage';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/automatizacion' },
   title: 'Automatización y datos',
   description: 'Automatizamos procesos con Power Automate, Power Apps y Power BI sobre Microsoft 365: aprobaciones, reportes que se actualizan solos y captura de datos desde el celular.',
 };

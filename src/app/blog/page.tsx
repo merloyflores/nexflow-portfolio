@@ -6,6 +6,7 @@ import { Container, CtaBand } from '../../../components/site/ui';
 import { TOPICS, TOPIC_ORDER, formatDate, getAllPosts, isTopic, type BlogPost } from '@/lib/blog';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/blog' },
   title: 'Blog',
   description: 'Guías prácticas sobre sitios web, tiendas en línea, automatización y datos para negocios de Costa Rica.',
 };

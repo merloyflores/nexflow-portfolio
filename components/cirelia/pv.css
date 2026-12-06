@@ -269,3 +269,17 @@ html .pv [data-rv].is-in { opacity: 1; transform: none; }
   html .pv [data-rv] { opacity: 1; transform: none; }
   .pv-tab-bar { display: none; }
 }
+
+/* Cirelia Enterprise: franja azul noche con el degradado sutil de la marca (igual de día y de noche). */
+.pv-ent { color: #f4f4f5; background:
+  radial-gradient(60% 70% at 0% 0%, rgba(167,160,255,.20), transparent 70%),
+  radial-gradient(50% 60% at 100% 0%, rgba(255,196,160,.13), transparent 70%),
+  radial-gradient(60% 60% at 85% 100%, rgba(150,225,200,.10), transparent 70%),
+  linear-gradient(180deg, #0f1420 0%, #0b0f18 100%); }
+.pv-ent .pv-ent-muted { color: #a1a1aa; }
+.pv-ent-icon { width: 2.5rem; height: 2.5rem; flex-shrink: 0; border-radius: .75rem; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(167,160,255,.14); color: #c9c5ff; border: 1px solid rgba(167,160,255,.25); }
+.pv-ent .pv-ent-btn { background: #fafafa; color: #0d1117; }
+.pv-ent .pv-ent-line { border: 1px solid rgba(255,255,255,.22); color: #fafafa; background: transparent; }
+.pv-ent-photo { border-radius: 1.25rem; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); aspect-ratio: 4 / 3; }
+.pv-ent-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 65% center; display: block; }

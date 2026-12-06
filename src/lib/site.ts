@@ -2,7 +2,11 @@
  * Todos los datos del sitio en un solo lugar. Si cambia un teléfono, un servicio, un proyecto o un hito,
  * se cambia acá y se actualiza en todas las páginas.
  */
-export const SITE_URL = 'https://nexflow-portfolio.vercel.app';
+/** Dirección oficial del sitio. Con dominio propio: en Vercel poné NEXT_PUBLIC_SITE_URL=https://tudominio.com y redesplegá.
+ *  Canónicas, mapa del sitio, robots e imagen para compartir la toman de acá. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://nexflow-portfolio.vercel.app').replace(/\/$/, '');
+/** Dirección de Cirelia Business (cambia sola cuando Cirelia tenga dominio: NEXT_PUBLIC_CIRELIA_URL). */
+export const CIRELIA_URL = (process.env.NEXT_PUBLIC_CIRELIA_URL || 'https://cireliastore.com').replace(/\/$/, '');
 export const BRAND = 'Nexflow Digital';
 export const WHATSAPP_NUMBER = '50672655724';
 export const WHATSAPP_URL = 'https://wa.me/message/U3ZXMIXGALZJI1';
@@ -45,8 +49,8 @@ export const SERVICES: Service[] = [
   {
     id: 'cirelia', n: '02', name: 'Cirelia Business', short: 'Tiendas en línea', href: '/cirelia-business',
     promise: 'Tienda en línea, caja e inventario en un solo panel. Nuestra plataforma, implementada por nosotros.',
-    forWho: 'Negocios que venden en el local, por WhatsApp y en internet.',
-    bullets: ['Tienda con tu marca', 'Punto de venta en compu, tablet o celular', 'Inventario, pedidos y clientes juntos', 'Planes mensuales, te la dejamos lista'],
+    forWho: 'Negocios que venden en el local, por WhatsApp y en internet, y cadenas con varias tiendas, vendedores o crédito propio.',
+    bullets: ['Tienda con tu marca', 'Punto de venta en compu, tablet o celular', 'Inventario, pedidos, crédito y clientes juntos', 'Para cadenas: sucursales, metas, bonos y cobranza'],
     photo: '/fotos/cirelia.webp',
     wa: 'Hola Nexflow, me interesa Cirelia Business para mi tienda.',
   },
@@ -87,8 +91,8 @@ export type Client = { id: string; name: string; logo?: string; url?: string; se
 export const CLIENTS: Client[] = [
   { id: 'bukue', name: 'BUKUË Consultoría Ambiental', logo: '/logos/bukue.png', url: 'https://www.bukuecr.com/', sector: 'Consultoría ambiental' },
   { id: 'clinica', name: 'Centro Podológico Ximena Alvarado', logo: '/logos/clinica.png', url: 'https://centropodologicoximenaalvarado.com/', sector: 'Salud' },
-  { id: 'cirelia', name: 'Cirelia', url: 'https://cirelia-store.vercel.app/', sector: 'Comercio' },
-  { id: 'oura', name: 'Oura Shop CR', url: 'https://ourashopcr.com/', sector: 'Comercio' },
+  { id: 'cirelia', name: 'Cirelia', url: `${CIRELIA_URL}/`, sector: 'Comercio' },
+  { id: 'oura', name: 'Oura Shop CR', logo: '/logos/oura.png', url: 'https://ourashopcr.com/', sector: 'Comercio' },
   { id: 'lorena', name: 'Lorena de la Garza', logo: '/logos/lorena.png', tall: true, url: 'https://derechoshumanosconlore.org/', sector: 'Educación y derechos humanos' },
 ];
 
@@ -100,7 +104,7 @@ export type Project = {
 };
 export const PROJECTS: Project[] = [
   {
-    id: 'cirelia', name: 'Cirelia', kind: 'Tienda en línea con punto de venta', service: 'cirelia', host: 'cirelia-store.vercel.app', url: 'https://cirelia-store.vercel.app/', year: 2026,
+    id: 'cirelia', name: 'Cirelia', kind: 'Tienda en línea con punto de venta', service: 'cirelia', host: CIRELIA_URL.replace(/^https?:\/\//, ''), url: `${CIRELIA_URL}/`, year: 2026,
     challenge: 'Una tienda de ropa y hogar que vendía en el local, por WhatsApp y en redes, con el inventario en tres lugares distintos.',
     solution: 'Construimos una plataforma propia: tienda en línea, caja para el mostrador, inventario, pedidos y clientes en un solo panel. De ahí nació Cirelia Business.',
     results: ['Un solo inventario para todos los canales', 'Caja, pedidos y tienda en el mismo sistema', 'Hoy es la plataforma que usan otros negocios'],

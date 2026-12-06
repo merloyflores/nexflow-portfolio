@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown, Menu, Moon, Sun, X, ClipboardCheck, Stethoscope } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronRight, Menu, Moon, Sun, X, ClipboardCheck, Stethoscope } from 'lucide-react';
 import { NexflowWordmark } from './Logo';
 import { SERVICE_ICON } from './icons';
 import { SERVICES, DIAGNOSTIC } from '@/lib/site';
@@ -119,41 +119,40 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-16 bottom-0 overflow-y-auto" style={{ background: 'var(--bg)' }}>
-          <nav aria-label="Menú" className="mx-auto max-w-6xl px-4 sm:px-6 pb-10 pt-4">
+        <div className="mnav lg:hidden">
+          <nav aria-label="Menú" className="mx-auto max-w-6xl px-4 sm:px-6 pb-10 pt-5" onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setMobileAt(null); }}>
             <p className="t-small px-1">Servicios</p>
-            <ul className="mt-2 space-y-1">
+            <ul className="mt-3 grid grid-cols-2 gap-2">
               {SERVICES.map((s) => {
                 const Icon = SERVICE_ICON[s.id];
                 return (
                   <li key={s.id}>
-                    <Link href={s.href} className="flex items-center gap-3 rounded-2xl p-3 hover:bg-[var(--bg-2)]">
+                    <Link href={s.href} className="mnav-card h-full" aria-current={pathname.startsWith(s.href) ? 'page' : undefined}>
                       <span className="tile"><Icon size={18} strokeWidth={1.7} /></span>
-                      <span><span className="block font-semibold">{s.name}</span><span className="block text-[.85rem] muted">{s.forWho}</span></span>
+                      <span className="font-semibold leading-tight tracking-[-0.01em]">{s.name}</span>
                     </Link>
                   </li>
                 );
               })}
-              <li data-tone="clinicas">
-                <Link href="/clinicas" className="flex items-center gap-3 rounded-2xl p-3 hover:bg-[var(--bg-2)]">
-                  <span className="tile tone-soft"><Stethoscope size={18} strokeWidth={1.7} /></span>
-                  <span><span className="block font-semibold">Sistemas para clínicas</span><span className="block text-[.85rem] muted">Reservas en línea y panel de la clínica</span></span>
-                </Link>
-              </li>
-              <li>
-                <Link href={DIAGNOSTIC.href} className="flex items-center gap-3 rounded-2xl p-3 hover:bg-[var(--bg-2)]">
-                  <span className="tile"><ClipboardCheck size={18} strokeWidth={1.7} /></span>
-                  <span><span className="block font-semibold">Diagnóstico gratis</span><span className="block text-[.85rem] muted">30 minutos, sin compromiso</span></span>
-                </Link>
-              </li>
             </ul>
-            <hr className="hr my-5" />
-            <ul className="space-y-1">
+            <div className="mt-2 space-y-2">
+              <Link href="/clinicas" className="mnav-row" data-tone="clinicas">
+                <span className="tile tone-soft"><Stethoscope size={18} strokeWidth={1.7} /></span>
+                <span className="min-w-0 flex-1"><span className="block font-semibold">Sistemas para clínicas</span><span className="block text-[.85rem] muted">Reservas en línea y panel de la clínica</span></span>
+                <ArrowRight size={16} className="muted shrink-0" />
+              </Link>
+              <Link href={DIAGNOSTIC.href} className="mnav-row surface-2">
+                <span className="tile"><ClipboardCheck size={18} strokeWidth={1.7} /></span>
+                <span className="min-w-0 flex-1"><span className="block font-semibold">Diagnóstico gratis</span><span className="block text-[.85rem] muted">30 minutos, sin compromiso</span></span>
+                <ArrowRight size={16} className="muted shrink-0" />
+              </Link>
+            </div>
+            <ul className="mt-6 border-t b">
               {[...LINKS, { href: '/contacto', label: 'Contacto' }].map((l) => (
-                <li key={l.href}><Link href={l.href} className="block rounded-xl px-3 py-3 text-[1.15rem] font-semibold tracking-[-0.02em] hover:bg-[var(--bg-2)]">{l.label}</Link></li>
+                <li key={l.href}><Link href={l.href} className="mnav-link" aria-current={pathname.startsWith(l.href) ? 'page' : undefined}>{l.label}<ChevronRight size={18} /></Link></li>
               ))}
             </ul>
-            <Link href="/contacto" className="btn btn-ink mt-6 w-full">Conversemos <ArrowRight size={16} className="arrow" /></Link>
+            <Link href="/contacto" className="btn btn-ink mt-7 w-full">Conversemos <ArrowRight size={16} className="arrow" /></Link>
           </nav>
         </div>
       )}

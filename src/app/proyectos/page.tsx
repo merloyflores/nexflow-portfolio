@@ -1,12 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from 'next';
 import { IPhone } from '../../../components/site/mocks';
-import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { Browser, Checks, Container, CtaBand, LogoRow, PageHero } from '../../../components/site/ui';
-import { PROJECTS, SERVICES } from '@/lib/site';
+import { PROJECTS } from '@/lib/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/proyectos' },
   title: 'Proyectos',
   description: 'Sitios, tiendas y plataformas que hicimos para negocios de Costa Rica: el reto, lo que construimos y el resultado.',
 };
@@ -25,7 +25,6 @@ export default function Page() {
 
       <div className="divide-y" style={{ borderColor: 'var(--line)' }}>
         {PROJECTS.map((p, i) => {
-          const service = SERVICES.find((s) => s.id === p.service)!;
           return (
             <section key={p.id} id={p.id} className="scroll-mt-20 py-16 sm:py-24 border-t b">
               <Container>
@@ -41,8 +40,7 @@ export default function Page() {
                     )}
                   </div>
                   <div className="lg:col-span-5" data-rv="1">
-                    <p className="text-[.9rem] muted"><Link href={service.href} className="hover:text-[var(--ink)]">{service.name}</Link> · <span className="num">{p.year}</span></p>
-                    <h2 className="t-h2 mt-3">{p.name}</h2>
+                    <h2 className="t-h2">{p.name}</h2>
                     <p className="mt-2 font-medium ink2">{p.kind}</p>
                     <dl className="mt-8 space-y-6">
                       <div><dt className="text-[.85rem] font-semibold">El reto</dt><dd className="t-body mt-1.5">{p.challenge}</dd></div>

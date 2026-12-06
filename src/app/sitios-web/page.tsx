@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import ServicePage from '../../../components/site/ServicePage';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/sitios-web' },
   title: 'Sitios web',
   description: 'Sitios web con diseño propio, rápidos y pensados para el celular y para Google. Agenda de citas, formularios y WhatsApp. Para empresas y profesionales de Costa Rica.',
 };

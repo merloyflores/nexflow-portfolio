@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import LegalDocument, { type LegalSection } from '../../../components/site/LegalDocument';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/privacidad' },
   title: 'Política de Privacidad | Nexflow Digital',
   description: 'Políticas de manejo de datos y privacidad de Nexflow Digital.',
 };

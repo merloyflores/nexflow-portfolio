@@ -8,6 +8,7 @@ import { TeamFlow } from '../../../components/site/mocks';
 import { PRINCIPLES, SOCIAL } from '@/lib/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/nosotros' },
   title: 'Nosotros',
   description: 'Nexflow Digital es un estudio de tecnología en Costa Rica: qué nos mueve, cómo trabajamos y quién está detrás.',
 };

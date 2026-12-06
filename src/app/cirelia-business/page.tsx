@@ -5,14 +5,18 @@ import Compare from '../../../components/cirelia/Compare';
 import Reveal from '../../../components/cirelia/Reveal';
 import VideoPlayer from '../../../components/cirelia/VideoPlayer';
 import { parseVideoUrl } from '../../../components/cirelia/video';
-import { HeroCopy, PayStrip, ProductRows, DayToDay, Included, Steps, Extras, Faq, FinalCta, Head } from '../../../components/cirelia/Sections';
+import { HeroCopy, PayStrip, ProductRows, DayToDay, Included, Steps, Extras, Faq, FinalCta, Head, Enterprise } from '../../../components/cirelia/Sections';
 import '../../../components/cirelia/pv.css';
 import { PLANS } from '@/lib/cirelia/plans';
-import { waLink } from '@/lib/site';
+import { SITE_URL, waLink } from '@/lib/site';
 
+const DESC = 'Tienda en línea, caja, crédito, pedidos e inventario en un solo panel, para negocios de Costa Rica. Y para cadenas: sucursales con rentabilidad, metas y bonos para vendedores, y cobranza. Planes desde USD 99.99 al mes, con la implementación hecha por nosotros.';
 export const metadata: Metadata = {
-  title: 'Cirelia Business · Planes y precios',
-  description: 'Tienda en línea, caja, pedidos e inventario en un solo panel, para negocios de Costa Rica. Planes desde USD 99.99 al mes, con la implementación hecha por nosotros.',
+  title: 'Cirelia Business · Tienda en línea, caja y sistema para cadenas',
+  description: DESC,
+  keywords: ['tienda en línea Costa Rica', 'punto de venta', 'sistema para tiendas', 'software multisucursal', 'inventario por sucursal', 'metas de ventas', 'software de cobranza', 'SINPE Móvil'],
+  alternates: { canonical: `${SITE_URL}/cirelia-business` },
+  openGraph: { type: 'website', url: `${SITE_URL}/cirelia-business`, title: 'Cirelia Business · Tienda en línea, caja y sistema para cadenas', description: DESC, locale: 'es_CR' },
 };
 
 /**
@@ -61,6 +65,7 @@ export default function CireliaBusinessPage() {
         </div>
       </section>
 
+      <Enterprise cta={waLink('Hola Nexflow, me interesa Cirelia Enterprise para mi empresa.')} />
       <Faq cta={cta} />
       <FinalCta cta={cta} />
     </div>

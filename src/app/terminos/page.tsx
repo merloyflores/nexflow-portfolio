@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import LegalDocument, { type LegalSection } from '../../../components/site/LegalDocument';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/terminos' },
   title: 'Términos y Condiciones | Nexflow Digital',
   description:
     'Términos de servicio y condiciones de contratación para los servicios de Nexflow Digital.',

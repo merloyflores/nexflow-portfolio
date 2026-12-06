@@ -6,6 +6,7 @@ import { DiagnosticMock } from '../../../components/site/mocks';
 import { DIAGNOSTIC } from '@/lib/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/diagnostico' },
   title: 'Diagnóstico gratis',
   description: '30 minutos para revisar tu sitio web o tus procesos y decirte qué conviene hacer primero. Sin costo y sin compromiso.',
 };

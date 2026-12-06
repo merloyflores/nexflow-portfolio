@@ -177,7 +177,20 @@ input:checked + .choice { background: var(--ink); color: var(--bg); border-color
 input:focus-visible + .choice { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Encabezado fijo. */
-.topbar { position: sticky; top: 0; z-index: 80; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+/* v6.8: el desenfoque va en ::before. Si va en la barra misma, el navegador encierra ahí al menú del celular
+   (position: fixed queda medido contra la barra de 64 px) y el menú se abría con altura cero: por eso «no se desplegaba». */
+.topbar { position: sticky; top: 0; z-index: 80; isolation: isolate; border-bottom: 1px solid transparent; transition: border-color .2s; }
+.topbar::before { content: ''; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); }
+/* Menú del celular */
+.mnav { position: fixed; inset: 64px 0 0 0; z-index: 79; overflow-y: auto; background: var(--bg); border-top: 1px solid var(--line); animation: mnav-in .18s ease-out; }
+@keyframes mnav-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mnav { animation: none; } }
+.mnav-card { display: flex; flex-direction: column; gap: .7rem; padding: 1rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--card); transition: border-color .15s; }
+.mnav-card:active, .mnav-card:hover { border-color: var(--line-2); }
+.mnav-row { display: flex; align-items: center; gap: .85rem; padding: .85rem 1rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--card); }
+.mnav-link { display: flex; align-items: center; justify-content: space-between; padding: .95rem .25rem; font-size: 1.08rem; font-weight: 600; letter-spacing: -0.015em; border-bottom: 1px solid var(--line); }
+.mnav-link[aria-current='page'] { color: var(--ink); }
+.mnav-link svg { color: var(--muted); }
 .topbar[data-scrolled="true"] { border-bottom-color: var(--line); }
 .navlink { height: 2.4rem; display: inline-flex; align-items: center; gap: .3rem; padding: 0 .8rem; border-radius: 999px; font-size: .9rem; font-weight: 500; color: var(--ink-2); transition: color .15s, background-color .15s; }
 .navlink:hover, .navlink[aria-current="page"], .navlink[aria-expanded="true"] { color: var(--ink); background: var(--bg-2); }

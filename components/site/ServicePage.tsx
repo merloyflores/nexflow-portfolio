@@ -35,8 +35,7 @@ export default function ServicePage({ c }: { c: ServiceContent }) {
         <div className="gridbg gridbg-fade absolute inset-0 -z-10" aria-hidden />
         <Container className="pt-14 sm:pt-20 pb-14 sm:pb-20">
           <div className="max-w-3xl rise">
-            <span className="tone-tag"><span className="tone-dot" />{s.name}</span>
-            <h1 className="t-h1 mt-6">{c.title}</h1>
+            <h1 className="t-h1">{c.title}</h1>
             <p className="t-lead mt-6 max-w-2xl">{c.sub}</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <WaButton text={s.wa} />

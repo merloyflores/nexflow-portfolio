@@ -5,7 +5,7 @@
  */
 export type PlanModuleId =
   | 'shop_advanced' | 'code_pages' | 'chat_studio' | 'ai_admin' | 'ai_customers' | 'crm'
-  | 'commissions' | 'warranties' | 'referrals' | 'custom_domain' | 'api_webhooks' | 'multi_branch' | 'delivery' | 'analytics' | 'promotions';
+  | 'commissions' | 'warranties' | 'referrals' | 'custom_domain' | 'api_webhooks' | 'multi_branch' | 'delivery' | 'analytics' | 'promotions' | 'sales_teams' | 'collections';
 export type SupportChannel = 'email' | 'whatsapp' | 'prioritario' | 'dedicado';
 
 export type PlanView = {
@@ -15,7 +15,8 @@ export type PlanView = {
   modules: Record<PlanModuleId, boolean>; support: { channel: SupportChannel; hours: number | null }; cta: string | null;
 };
 
-export const CIRELIA_URL = 'https://cirelia-store.vercel.app';
+import { CIRELIA_URL } from '@/lib/site';
+export { CIRELIA_URL };
 export const CIRELIA_PLANES = `${CIRELIA_URL}/planes`;
 export const CIRELIA_DEMO = `${CIRELIA_URL}/demo`;
 
@@ -35,7 +36,7 @@ export const PLAN_ADDONS: { id: string; label: string; price: string; blurb: str
 ];
 
 const M = (on: PlanModuleId[]): Record<PlanModuleId, boolean> => {
-  const all: PlanModuleId[] = ['shop_advanced', 'code_pages', 'chat_studio', 'ai_admin', 'ai_customers', 'crm', 'commissions', 'warranties', 'referrals', 'custom_domain', 'api_webhooks', 'multi_branch', 'delivery', 'analytics', 'promotions'];
+  const all: PlanModuleId[] = ['shop_advanced', 'code_pages', 'chat_studio', 'ai_admin', 'ai_customers', 'crm', 'commissions', 'warranties', 'referrals', 'custom_domain', 'api_webhooks', 'multi_branch', 'delivery', 'analytics', 'promotions', 'sales_teams', 'collections'];
   return Object.fromEntries(all.map((m) => [m, on.includes(m)])) as Record<PlanModuleId, boolean>;
 };
 const wa = (plan: string) => `https://wa.me/50672655724?text=${encodeURIComponent(`Hola Nexflow, me interesa el plan ${plan} de Cirelia Business.`)}`;
@@ -58,9 +59,9 @@ export const PLANS: PlanView[] = [
     modules: M(['analytics', 'promotions', 'ai_admin', 'referrals', 'warranties', 'chat_studio', 'custom_domain', 'shop_advanced', 'crm', 'delivery', 'code_pages', 'commissions', 'ai_customers']), support: { channel: 'prioritario', hours: 8 }, cta: wa('Pro') },
   { id: 'enterprise', key: 'enterprise', label: 'Enterprise', description: 'A medida: límites a tu escala, integraciones y acompañamiento dedicado.', price: null, custom: true, highlight: false, badge: '', setup: 1500,
     idealFor: 'Cadenas y empresas con procesos propios que necesitan una solución a medida.', annualPct: 0, trialDays: 0,
-    features: ['Todo lo de Pro, sin topes pensados para pymes', 'Integraciones a medida (facturación, ERP, pagos)', 'Sucursales y API: se evalúan según tu caso', 'Acompañamiento dedicado con tiempo de respuesta acordado'],
+    features: ['Todo lo de Pro, sin topes pensados para pymes', 'Varias sucursales y bodegas con rentabilidad por tienda', 'Equipos de venta: metas, ranking y bonos', 'Cobranza de la cartera en mora con gestores', 'Integraciones a medida y acompañamiento dedicado'],
     limits: { products: null, staff: null, customers: null, orders: null, storageMb: null, branches: null, aiUsd: null },
-    modules: M(['shop_advanced', 'code_pages', 'chat_studio', 'ai_admin', 'ai_customers', 'crm', 'commissions', 'warranties', 'referrals', 'custom_domain', 'api_webhooks', 'multi_branch', 'delivery', 'analytics', 'promotions']), support: { channel: 'dedicado', hours: 4 }, cta: wa('Enterprise') },
+    modules: M(['shop_advanced', 'code_pages', 'chat_studio', 'ai_admin', 'ai_customers', 'crm', 'commissions', 'warranties', 'referrals', 'custom_domain', 'api_webhooks', 'multi_branch', 'delivery', 'analytics', 'promotions', 'sales_teams', 'collections']), support: { channel: 'dedicado', hours: 4 }, cta: wa('Enterprise') },
 ];
 
 export const fmtNum = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -141,6 +142,17 @@ export const COMPARE_GROUPS: CompareGroup[] = [
     ],
   },
   {
+    id: 'grandes', title: 'Varias tiendas y equipos', blurb: 'Para cadenas, equipos de venta y crédito propio',
+    rows: [
+      { label: 'Varias sucursales y bodegas con inventario propio', hint: 'Traslados entre tiendas, conteos físicos y encargado con su título por sucursal.', cell: mod('multi_branch') },
+      { label: 'Rentabilidad por sucursal', hint: 'Gastos, utilidad, EBITDA, punto de equilibrio y rotación de inventario de cada tienda y del total.', cell: mod('multi_branch') },
+      { label: 'Metas por persona, equipo y sucursal', hint: 'Se reparten con un toque y cada vendedor ve lo que le falta por día.', cell: mod('sales_teams') },
+      { label: 'Ranking, categorías fuertes y débiles y kit de ventas con IA', cell: mod('sales_teams') },
+      { label: 'Bonos por cumplir para vendedores, gestores y encargados', hint: 'Monto fijo o porcentaje, por escalones y con tope; se pagan por fuera o como saldo.', cell: mod('sales_teams') },
+      { label: 'Cobranza: cartera en mora por tramos, gestores y promesas de pago', cell: mod('collections') },
+    ],
+  },
+  {
     id: 'equipo', title: 'Equipo y ajustes', blurb: 'Personas, límites y soporte',
     rows: [
       { label: 'Usuarios del equipo', cell: (p) => lim(p.limits.staff, 'usuarios') },
@@ -149,7 +161,6 @@ export const COMPARE_GROUPS: CompareGroup[] = [
       { label: 'Espacio para fotos y archivos', cell: (p) => (p.limits.storageMb == null ? { t: 'text', v: 'A medida' } : { t: 'text', v: fmtStorage(p.limits.storageMb) }) },
       { label: 'Soporte', cell: (p) => ({ t: 'text', v: SUPPORT_LABEL[p.support.channel] }) },
       { label: 'Tiempo de respuesta objetivo', cell: (p) => (p.support.hours ? { t: 'text', v: `${p.support.hours} h` } : { t: 'text', v: 'Se acuerda' }) },
-      { label: 'Varias sucursales o bodegas', hint: 'Estamos construyéndolo.', cell: () => ({ t: 'soon' }) },
       { label: 'API y webhooks para integrar otros sistemas', hint: 'Estamos construyéndolo. Integraciones puntuales se cotizan aparte.', cell: () => ({ t: 'soon' }) },
     ],
   },
@@ -168,5 +179,6 @@ export const FAQ: { id?: string; q: string; a: string }[] = [
   { q: '¿Cómo funciona la inteligencia artificial y cuánto cuesta?', a: 'Algunos planes incluyen un saldo mensual de IA. Si lo necesitás más, sumás un paquete de consultas. Lo que consumís lo ves en tu panel.' },
   { q: '¿Mi tienda se adapta a mi tipo de negocio?', a: 'Sí. Al empezar elegís Retail, Food o Services y un asistente deja listos nombres, ejemplos, menú del panel, colores y estilo; lo aceptás con un clic o lo ajustás. Los módulos propios de cada rubro (comandas, agenda) vienen después y los marcamos como próximamente.' },
   { q: '¿Puedo quitar el carrito o dejar solo un catálogo?', a: 'Sí. Podés apagar carrito, favoritos, pie de página, menú de usuario y otras piezas; esas rutas se bloquean y el diseño no deja espacios vacíos.' },
+  { q: '¿Sirve para una cadena con varias tiendas, vendedores o crédito propio?', a: 'Sí. El plan Enterprise suma sucursales y bodegas con inventario y rentabilidad por tienda, equipos de venta con metas, ranking y bonos, y cobranza de la cartera en mora con gestores y promesas de pago. Lo dejamos configurado con tus tiendas, tu equipo y tus tramos de mora.' },
   { q: '¿Qué significa «Próximamente»?', a: 'Que lo estamos construyendo y todavía no se puede usar. No lo vendemos como listo: lo marcamos así para que decidás con información real.' },
 ];

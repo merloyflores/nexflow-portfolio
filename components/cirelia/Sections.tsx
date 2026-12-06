@@ -1,11 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Plus, Users, Tag, MessagesSquare, KeyRound, ShieldCheck, LifeBuoy, BarChart3, Moon } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Plus, Building2, Target, PhoneCall, Users, Tag, MessagesSquare, KeyRound, ShieldCheck, LifeBuoy, BarChart3, Moon } from 'lucide-react';
 import { CRC_PER_USD, PLAN_ADDONS } from '@/lib/cirelia/plans';
 import { FAQ } from '@/lib/cirelia/plans';
 import { BrowserFrame, ThemedImg } from './Shot';
 import { BrowserShot, IPhone } from '../site/mocks';
 import { CireliaWordmark } from './Logo';
+import { CIRELIA_URL } from '@/lib/site';
 
 /* ───────────────────────── Piezas chicas ───────────────────────── */
 
@@ -30,7 +31,7 @@ export function HeroCopy({ trialDays }: { trialDays: number }) {
       </p>
       <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center" data-rv="3">
         <a href="#precios" className="pv-btn pv-btn-dark">Ver precios <ArrowRight size={16} className="pv-arrow" aria-hidden /></a>
-        <Link href="https://cirelia-store.vercel.app/demo" target="_blank" rel="noopener noreferrer" className="pv-btn pv-btn-line">Probar el panel de demostración</Link>
+        <Link href={`${CIRELIA_URL}/demo`} target="_blank" rel="noopener noreferrer" className="pv-btn pv-btn-line">Probar el panel de demostración</Link>
       </div>
       <p className="pv-muted text-[.85rem] mt-5" data-rv="4">
         {trialDays > 0 ? `${trialDays} días de prueba · ` : ''}Panel y soporte en español
@@ -111,9 +112,9 @@ const ROWS: Row[] = [
     visual: (
       <div className="relative pr-[16%] sm:pr-[18%] pb-[6%]">
         {/* La tienda de demostración, en vivo (con su captura de respaldo) y en el mismo iPhone del resto del sitio. */}
-        <BrowserShot url="tutienda.com/shop" src="/cirelia/tienda-shop.webp" alt="Catálogo de la tienda Cirelia con filtros y precios" live="https://cirelia-store.vercel.app/shop?category=ropa-para-dama" />
+        <BrowserShot url="tutienda.com/shop" src="/cirelia/tienda-shop.webp" alt="Catálogo de la tienda Cirelia con filtros y precios" live={`${CIRELIA_URL}/shop?category=ropa-para-dama`} />
         <div className="absolute right-0 bottom-0 w-[25%] sm:w-[22%]">
-          <IPhone src="/cirelia/tienda-movil.webp" alt="La tienda abierta en el celular" live="https://cirelia-store.vercel.app/" />
+          <IPhone src="/cirelia/tienda-movil.webp" alt="La tienda abierta en el celular" live={`${CIRELIA_URL}/`} />
         </div>
       </div>
     ),
@@ -229,7 +230,7 @@ export function Included() {
         </div>
 
         <div className="mt-12" data-rv>
-          <Link href="https://cirelia-store.vercel.app/planes/herramientas" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold underline underline-offset-4 decoration-1" style={{ textDecorationColor: 'var(--pv-inv-muted)' }}>
+          <Link href={`${CIRELIA_URL}/planes/herramientas`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold underline underline-offset-4 decoration-1" style={{ textDecorationColor: 'var(--pv-inv-muted)' }}>
             Ver cada herramienta en detalle <ArrowRight size={16} aria-hidden />
           </Link>
         </div>
@@ -311,6 +312,42 @@ export function Faq({ cta }: { cta: string | null }) {
 
 /* ───────────────────────── Cierre y pie ───────────────────────── */
 
+/** Cirelia Enterprise: para cadenas, equipos de venta y crédito propio (lleva a la página completa en Cirelia). */
+export function Enterprise({ cta }: { cta: string | null }) {
+  const items = [
+    { Icon: Building2, t: 'Sucursales con su rentabilidad', d: 'Inventario por tienda y bodega, traslados, encargados y cuánto deja cada una: gastos, EBITDA y punto de equilibrio.' },
+    { Icon: Target, t: 'Equipos de venta con metas y bonos', d: 'Metas por persona y sucursal, ranking, categorías fuertes y débiles, kit de ventas con IA y bonos que se calculan solos.' },
+    { Icon: PhoneCall, t: 'Cobranza de la cartera en mora', d: 'Tramos de atraso con su trato, gestores asignados, llamadas y notas, y promesas de pago que se marcan solas.' },
+  ];
+  return (
+    <section id="enterprise" className="pv-ent py-24 sm:py-32 scroll-mt-16" aria-labelledby="pv-ent">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
+        <div data-rv>
+          <p className="text-[.95rem] font-semibold pv-ent-muted">Cirelia Enterprise</p>
+          <h2 id="pv-ent" className="pv-h2 mt-3">Para cadenas, equipos de venta y negocios que venden a crédito.</h2>
+          <p className="pv-lead mt-4 pv-ent-muted">Todo lo de Pro, sin topes de pyme, más tres herramientas para operar varias tiendas desde un solo panel. Nosotros lo dejamos configurado con tus datos.</p>
+          <ul className="mt-8 space-y-5">
+            {items.map(({ Icon, t, d }) => (
+              <li key={t} className="flex gap-4">
+                <span className="pv-ent-icon"><Icon size={18} aria-hidden /></span>
+                <span><b className="block font-semibold">{t}</b><span className="block mt-1 text-[.95rem] leading-relaxed pv-ent-muted">{d}</span></span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href={`${CIRELIA_URL}/planes/enterprise`} target="_blank" rel="noopener noreferrer" className="pv-btn pv-ent-btn">Conocer Enterprise <ArrowUpRight size={16} aria-hidden /></Link>
+            {cta && <a href={cta} target="_blank" rel="noopener noreferrer" className="pv-btn pv-ent-line">Pedir una demostración</a>}
+          </div>
+        </div>
+        <div className="pv-ent-photo" data-rv="1">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/cirelia/enterprise-gerencia.webp" alt="Gerencia de una cadena de tiendas revisando la rentabilidad de sus sucursales" loading="lazy" width={1920} height={1080} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function FinalCta({ cta }: { cta: string | null }) {
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-24" aria-labelledby="pv-final">
@@ -319,7 +356,7 @@ export function FinalCta({ cta }: { cta: string | null }) {
         <p className="pv-lead mt-4 max-w-xl mx-auto">Mandanos un mensaje con lo que vendés y cómo lo vendés hoy. Te decimos qué plan te sirve y cuánto tardaríamos en dejarte lista la tienda.</p>
         <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
           {cta && <a href={cta} target="_blank" rel="noopener noreferrer" className="pv-btn pv-btn-dark">Escribir por WhatsApp <ArrowUpRight size={16} aria-hidden /></a>}
-          <Link href="https://cirelia-store.vercel.app/demo" target="_blank" rel="noopener noreferrer" className="pv-btn pv-btn-line">Probar el panel de demostración</Link>
+          <Link href={`${CIRELIA_URL}/demo`} target="_blank" rel="noopener noreferrer" className="pv-btn pv-btn-line">Probar el panel de demostración</Link>
         </div>
       </div>
     </section>
@@ -338,9 +375,9 @@ export function PvFooter() {
           </p>
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-2 text-[.88rem] pv-ink2" aria-label="Pie de página">
-          <Link href="https://cirelia-store.vercel.app/planes/herramientas" target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">Herramientas</Link>
-          <Link href="https://cirelia-store.vercel.app/demo" target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">Demostración</Link>
-          <Link href="https://cirelia-store.vercel.app/login" className="hover:underline underline-offset-4">Entrar</Link>
+          <Link href={`${CIRELIA_URL}/planes/herramientas`} target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">Herramientas</Link>
+          <Link href={`${CIRELIA_URL}/demo`} target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">Demostración</Link>
+          <Link href={`${CIRELIA_URL}/login`} className="hover:underline underline-offset-4">Entrar</Link>
           <span className="pv-muted">© {year}</span>
         </nav>
       </div>

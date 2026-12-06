@@ -6,6 +6,7 @@ import { Container } from '../../../components/site/ui';
 import { EMAIL, PHONE, PHONE_HREF, waLink } from '@/lib/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/contacto' },
   title: 'Contacto',
   description: 'Escribinos por WhatsApp, correo o formulario. Te respondemos en el día con una idea clara de cómo lo haríamos.',
 };
